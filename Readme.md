@@ -167,10 +167,10 @@ By combining standard vocabularies (**DPV, ODRL**) with **custom domain-specific
 The MDAT Ontology was developed as part of the MDAT Pilot within the UPCAST project.
 
 **Main Author**
-- Marianna Vouraki
+- Marianna Vouraki @MDAT
 
 **Contributors**
-- Notis Filippidis  
-- Elisavet Parisi  
+- Notis Filippidis  @OKFN
+- Elisavet Parisi  @OKFN
 
 ---
