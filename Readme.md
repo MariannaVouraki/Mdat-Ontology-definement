@@ -14,7 +14,7 @@ While existing standard vocabularies such as **DPV 2.2 (Data Privacy Vocabulary)
 
 The MDAT Ontology was developed:
 
-- by **MDAT**
+- by **MDAT** & **OKFN**
 - within the **UPCAST project**
 - to support **data-driven pilot scenarios** of the **Thessaloniki Data Space**
 - and to enable a **clear and formal definition of domain-specific data terms**
