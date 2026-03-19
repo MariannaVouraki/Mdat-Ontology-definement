@@ -1,6 +1,4 @@
-from pathlib import Path
-
-content = """# MDAT Ontology Definition
+# MDAT Ontology Definition
 
 ## Overview
 
@@ -161,9 +159,18 @@ By combining standard vocabularies (**DPV, ODRL**) with **custom domain-specific
 - interoperable  
 - extensible  
 - aligned with policy-aware data processing principles  
-"""
 
-file_path = Path('/mnt/data/mdat_ontology_definition.md')
-file_path.write_text(content, encoding='utf-8')
+---
 
-file_path
+## Credits and Acknowledgements
+
+The MDAT Ontology was developed as part of the MDAT Pilot within the UPCAST project.
+
+**Main Author**
+- Marianna Vouraki
+
+**Contributors**
+- Notis Filippidis  
+- Elisavet Parisi  
+
+---
