@@ -1,0 +1,128 @@
+#################################################################
+# Ontology Metadata
+#################################################################
+
+mdat: a owl:Ontology ;
+    dct:title "MDAT Ontology"@en ;
+    dct:description "Custom ontology terms developed by MDAT within the UPCAST project to support the semantic description of the Thessaloniki Data Space pilot scenarios."@en ;
+    dct:creator "Metropolitan Development Agency of Thessaloniki S.A. – Development Organization of Local Government (MDAT)"@en ;
+    dct:contributor "Marianna Vouraki"@en ,
+                    "Notis Filippidis"@en ,
+                    "Elisavet Parisi"@en ;
+    dct:publisher "MDAT"@en ;
+    dct:language "en" ;
+    owl:versionInfo "0.1.0" ;
+    rdfs:label "MDAT Ontology"@en .
+
+#################################################################
+# Scenario 1: Urban Green Indicators
+#################################################################
+
+mdat:UrbanTree a owl:Class ;
+    rdfs:label "Urban Tree"@en ;
+    rdfs:comment "Represents an urban tree as a data unit."@en .
+
+mdat:TreeCategory a owl:Class ;
+    rdfs:label "Tree Category"@en ;
+    rdfs:comment "Represents the categorisation of trees by species."@en .
+
+mdat:PopulationCount a owl:Class ;
+    rdfs:label "Population Count"@en ;
+    rdfs:comment "Represents the total permanent population of the Municipality used for indicator calculation."@en .
+
+mdat:ExtractSubset a owl:Class ;
+    rdfs:label "Extract Subset"@en ;
+    rdfs:comment "Operation selecting relevant records or rows from a dataset."@en .
+
+mdat:SelectColumns a owl:Class ;
+    rdfs:label "Select Columns"@en ;
+    rdfs:comment "Operation selecting specific dataset attributes or columns."@en .
+
+mdat:CalculateIndicator a owl:Class ;
+    rdfs:label "Calculate Indicator"@en ;
+    rdfs:comment "Operation deriving new data through mathematical or statistical computation."@en .
+
+#################################################################
+# Scenario 2: Air Quality & Population Exposure
+#################################################################
+
+mdat:AirPollutant a owl:Class ;
+    rdfs:label "Air Pollutant"@en ;
+    rdfs:comment "Represents a measurable pollutant such as SO2, NO2, or PM2.5."@en .
+
+mdat:MonitoringStation a owl:Class ;
+    rdfs:label "Monitoring Station"@en ;
+    rdfs:comment "Represents a physical location of air-quality data collection."@en .
+
+mdat:EnvironmentalData a owl:Class ;
+    rdfs:label "Environmental Data"@en ;
+    rdfs:comment "Represents a non-personal dataset of air-pollutant measurements."@en .
+
+mdat:DemographicData a owl:Class ;
+    rdfs:label "Demographic Data"@en ;
+    rdfs:comment "Represents an aggregated population or community-level dataset."@en .
+
+mdat:ExtendedPopulationData a owl:Class ;
+    rdfs:label "Extended Population Data"@en ;
+    rdfs:comment "Represents a higher-resolution demographic dataset shared under negotiated access."@en .
+
+mdat:ExposureIndicator a owl:Class ;
+    rdfs:label "Exposure Indicator"@en ;
+    rdfs:comment "Represents pollutant load per inhabitant."@en .
+
+mdat:AirPollutionIndex a owl:Class ;
+    rdfs:label "Air Pollution Index"@en ;
+    rdfs:comment "Represents a composite indicator summarizing total exposure per capita."@en .
+
+mdat:DerivedIndicator a owl:Class ;
+    rdfs:label "Derived Indicator"@en ;
+    rdfs:comment "Represents an output metric derived from environmental and demographic data."@en .
+
+mdat:NegotiatedAccessPolicy a owl:Class ;
+    rdfs:label "Negotiated Access Policy"@en ;
+    rdfs:comment "Represents a policy describing graded access and reuse conditions between provider and researcher."@en .
+
+mdat:CalculateMeanPollutant a owl:Class ;
+    rdfs:label "Calculate Mean Pollutant"@en ;
+    rdfs:comment "Represents the calculation of average pollutant values per monitoring station."@en .
+
+mdat:StationDistrictMapping a owl:Class ;
+    rdfs:label "Station District Mapping"@en ;
+    rdfs:comment "Represents the mapping of monitoring stations to municipal districts."@en .
+
+mdat:PollutantLimitCheck a owl:Class ;
+    rdfs:label "Pollutant Limit Check"@en ;
+    rdfs:comment "Represents the evaluation of pollutant values against reference limits."@en .
+
+mdat:PollutantMean a owl:Class ;
+    rdfs:label "Pollutant Mean"@en ;
+    rdfs:comment "Represents the average pollutant concentration over a defined period."@en .
+
+mdat:PollutantLimit a owl:Class ;
+    rdfs:label "Pollutant Limit"@en ;
+    rdfs:comment "Represents an official reference threshold for pollutant concentration."@en .
+
+#################################################################
+# Scenario 3: Energy Consumption & CO2 Emissions
+#################################################################
+
+mdat:EnergyDataset a owl:Class ;
+    rdfs:label "Energy Dataset"@en ;
+    rdfs:comment "Represents annual energy consumption data by usage category."@en .
+
+mdat:CO2EmissionDataset a owl:Class ;
+    rdfs:label "CO2 Emission Dataset"@en ;
+    rdfs:comment "Represents computed CO2 emission values derived from energy data."@en .
+
+mdat:EnergyEmissionVisualisation a owl:Class ;
+    rdfs:label "Energy Emission Visualisation"@en ;
+    rdfs:comment "Represents PNG graphs or other visual outputs related to energy consumption and CO2 emissions."@en .
+
+mdat:ComputeCO2Emissions a owl:Class ;
+    rdfs:label "Compute CO2 Emissions"@en ;
+    rdfs:comment "Represents the operation of calculating CO2 emissions from energy consumption data."@en .
+
+mdat:GenerateEmissionVisuals a owl:Class ;
+    rdfs:label "Generate Emission Visuals"@en ;
+    rdfs:comment "Represents the generation of charts and visual outputs for emissions analysis."@en .
+"""
