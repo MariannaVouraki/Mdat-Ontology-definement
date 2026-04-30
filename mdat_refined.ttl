@@ -1,0 +1,272 @@
+@prefix mdat: <https://github.com/MariannaVouraki/Mdat-Ontology-definement#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix dpv:  <https://w3id.org/dpv#> .
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+#################################################################
+# Ontology Metadata
+#################################################################
+
+mdat: a owl:Ontology ;
+    dct:title "MDAT Ontology"@en ;
+    dct:description "Custom ontology terms developed by MDAT within the UPCAST project to support the semantic description of the Thessaloniki Data Space pilot scenarios."@en ;
+    dct:creator "Metropolitan Development Agency of Thessaloniki S.A. – Development Organization of Local Government (MDAT)"@en ;
+    dct:contributor "Marianna Vouraki"@en ,
+                    "Notis Filippidis"@en ,
+                    "Elisavet Parisi"@en ;
+    dct:publisher "MDAT"@en ;
+    dct:language "en" ;
+    owl:versionInfo "0.2.0" ;
+    rdfs:label "MDAT Ontology"@en .
+
+
+#################################################################
+# TOP-LEVEL ABSTRACT CLASSES
+# Anchor points that align MDAT to DPV/ODRL parent concepts.
+# All domain-specific classes are subclasses of one of these.
+#################################################################
+
+mdat:Processing a rdf:Class, owl:Class ;
+    owl:sameAs dpv:Processing ;
+    rdfs:label "Processing"@en ;
+    rdfs:comment "Abstract superclass for all MDAT data-processing operations. Aligned to dpv:Processing."@en .
+
+mdat:Data a rdf:Class, owl:Class ;
+    owl:sameAs dpv:Data ;
+    rdfs:label "Data"@en ;
+    rdfs:comment "Abstract superclass for all MDAT dataset and data-unit concepts. Aligned to dpv:Data."@en .
+
+mdat:DerivedData a rdf:Class, owl:Class ;
+    rdfs:subClassOf mdat:Data ;
+    owl:sameAs dpv:DerivedData ;
+    rdfs:label "Derived Data"@en ;
+    rdfs:comment "Abstract superclass for computed or derived outputs. Aligned to dpv:DerivedData."@en .
+
+mdat:Policy a rdf:Class, owl:Class ;
+    rdfs:subClassOf odrl:Policy ;
+    rdfs:label "Policy"@en ;
+    rdfs:comment "Abstract superclass for MDAT governance and access policies. Subclass of odrl:Policy."@en .
+
+
+#################################################################
+# SCENARIO 1 – Urban Green Indicators
+# Domain data units and processing operations
+#################################################################
+
+## --- Domain Data ---
+
+mdat:UrbanTree a rdf:Class, owl:Class ;
+    rdfs:subClassOf mdat:Data ;
+    rdfs:label "Urban Tree"@en ;
+    rdfs:comment "Represents an urban tree as a data unit in the Thessaloniki tree inventory dataset."@en .
+
+mdat:TreeCategory a rdf:Class, owl:Class ;
+    rdfs:subClassOf mdat:Data ;
+    rdfs:label "Tree Category"@en ;
+    rdfs:comment "Represents the categorisation of trees by species within the urban tree inventory."@en .
+
+mdat:PopulationCount a rdf:Class, owl:Class ;
+    rdfs:subClassOf mdat:Data ;
+    owl:equivalentClass dpv:DemographicData ;
+    rdfs:label "Population Count"@en ;
+    rdfs:comment "Represents the total permanent population of the Municipality used for indicator calculation. Equivalent to dpv:DemographicData at the aggregated level."@en .
+
+mdat:TreesDistribution a rdf:Class, owl:Class ;
+    rdfs:subClassOf mdat:Data ;
+    rdfs:label "Trees Distribution"@en ;
+    rdfs:comment "Represents the spatial distribution of urban trees across municipal districts."@en .
+
+mdat:PopulationDistribution a rdf:Class, owl:Class ;
+    rdfs:subClassOf mdat:Data ;
+    owl:equivalentClass dpv:DemographicData ;
+    rdfs:label "Population Distribution"@en ;
+    rdfs:comment "Represents the spatial distribution of population across municipal districts."@en .
+
+mdat:UrbanGreenIndicators a rdf:Class, owl:Class ;
+    rdfs:subClassOf mdat:DerivedData ;
+    rdfs:label "Urban Green Indicators"@en ;
+    rdfs:comment "Represents derived indicators expressing the ratio of urban trees per inhabitant across municipal districts."@en .
+
+## --- Processing Operations ---
+
+mdat:ExtractSubset a rdf:Class, owl:Class ;
+    rdfs:subClassOf mdat:Processing ;
+    owl:sameAs dpv:Select ;
+    rdfs:label "Extract Subset"@en ;
+    rdfs:comment "Operation selecting relevant records or rows from a dataset. Aligned to dpv:Select."@en .
+
+mdat:SelectColumns a rdf:Class, owl:Class ;
+    rdfs:subClassOf mdat:Processing ;
+    rdfs:label "Select Columns"@en ;
+    rdfs:comment "Operation selecting specific dataset attributes or columns."@en .
+
+mdat:CleanAndNormalise a rdf:Class, owl:Class ;
+    rdfs:subClassOf mdat:Processing ;
+    owl:sameAs dpv:Transform ;
+    rdfs:label "Clean And Normalise"@en ;
+    rdfs:comment "Operation standardising column schemas, filtering subsets, and normalising values. Aligned to dpv:Transform."@en .
+
+mdat:CalculateIndicator a rdf:Class, owl:Class ;
+    rdfs:subClassOf mdat:Processing ;
+    owl:sameAs dpv:Derive ;
+    rdfs:label "Calculate Indicator"@en ;
+    rdfs:comment "Abstract operation deriving new indicators through mathematical or statistical computation. Aligned to dpv:Derive."@en .
+
+mdat:ExtractPopulationCount a rdf:Class, owl:Class ;
+    rdfs:subClassOf mdat:CalculateIndicator ;
+    rdfs:label "Extract Population Count"@en ;
+    rdfs:comment "Specific operation that extracts the population count from demographic input data."@en .
+
+mdat:CalculateUrbanGreenIndicators a rdf:Class, owl:Class ;
+    rdfs:subClassOf mdat:CalculateIndicator ;
+    rdfs:label "Calculate Urban Green Indicators"@en ;
+    rdfs:comment "Operation computing the trees-per-citizen ratio for municipal districts, producing mdat:UrbanGreenIndicators."@en .
+
+mdat:GenerateGraphsAndVisualSummaries a rdf:Class, owl:Class ;
+    rdfs:subClassOf mdat:Processing ;
+    owl:sameAs dpv:Analyse ;
+    rdfs:label "Generate Graphs And Visual Summaries"@en ;
+    rdfs:comment "Operation producing charts and visual outputs for analytical results. Aligned to dpv:Analyse and odrl:display."@en .
+
+
+#################################################################
+# SCENARIO 2 – Environmental Exposure Indicators
+# Air quality and demographic data concepts
+#################################################################
+
+## --- Domain Data ---
+
+mdat:AirPollutant a rdf:Class, owl:Class ;
+    rdfs:subClassOf mdat:Data ;
+    rdfs:label "Air Pollutant"@en ;
+    rdfs:comment "Represents a measurable pollutant such as SO2, NO2, or PM2.5."@en .
+
+mdat:MonitoringStation a rdf:Class, owl:Class ;
+    rdfs:subClassOf mdat:Data ;
+    rdfs:label "Monitoring Station"@en ;
+    rdfs:comment "Represents a physical location of air-quality data collection."@en .
+
+mdat:EnvironmentalData a rdf:Class, owl:Class ;
+    rdfs:subClassOf mdat:Data ;
+    owl:equivalentClass dpv:EnvironmentalData ;
+    rdfs:label "Environmental Data"@en ;
+    rdfs:comment "Represents a non-personal dataset of air-pollutant measurements. Equivalent to dpv:EnvironmentalData."@en .
+
+mdat:DemographicData a rdf:Class, owl:Class ;
+    rdfs:subClassOf mdat:Data ;
+    owl:equivalentClass dpv:DemographicData ;
+    rdfs:label "Demographic Data"@en ;
+    rdfs:comment "Represents an aggregated population or community-level dataset. Equivalent to dpv:DemographicData."@en .
+
+mdat:ExtendedPopulationData a rdf:Class, owl:Class ;
+    rdfs:subClassOf mdat:DemographicData ;
+    rdfs:label "Extended Population Data"@en ;
+    rdfs:comment "Represents a higher-resolution demographic dataset shared under negotiated access (dpv:RestrictedData)."@en .
+
+## --- Derived Indicators ---
+
+mdat:ExposureIndicator a rdf:Class, owl:Class ;
+    rdfs:subClassOf mdat:DerivedData ;
+    rdfs:label "Exposure Indicator"@en ;
+    rdfs:comment "Represents pollutant load per inhabitant, derived from environmental and demographic data."@en .
+
+mdat:AirPollutionIndex a rdf:Class, owl:Class ;
+    rdfs:subClassOf mdat:DerivedData ;
+    rdfs:label "Air Pollution Index"@en ;
+    rdfs:comment "Represents a composite indicator summarizing total pollutant exposure per capita."@en .
+
+mdat:DerivedIndicator a rdf:Class, owl:Class ;
+    rdfs:subClassOf mdat:DerivedData ;
+    rdfs:label "Derived Indicator"@en ;
+    rdfs:comment "Generic superclass for output metrics derived from environmental and demographic data."@en .
+
+mdat:PollutantMean a rdf:Class, owl:Class ;
+    rdfs:subClassOf mdat:DerivedData ;
+    rdfs:label "Pollutant Mean"@en ;
+    rdfs:comment "Represents the average pollutant concentration over a defined period and monitoring station."@en .
+
+mdat:PollutantLimit a rdf:Class, owl:Class ;
+    rdfs:subClassOf mdat:Data ;
+    rdfs:label "Pollutant Limit"@en ;
+    rdfs:comment "Represents an official regulatory reference threshold for pollutant concentration (e.g. EU air quality directives)."@en .
+
+## --- Governance ---
+
+mdat:NegotiatedAccessPolicy a rdf:Class, owl:Class ;
+    rdfs:subClassOf mdat:Policy ;
+    rdfs:label "Negotiated Access Policy"@en ;
+    rdfs:comment "Represents a graded-access ODRL policy describing reuse conditions agreed between provider and researcher via the UPCAST Negotiation Plugin."@en .
+
+## --- Processing Operations ---
+
+mdat:AggregateAndComputeMeanPollutantLevels a rdf:Class, owl:Class ;
+    rdfs:subClassOf mdat:Processing ;
+    owl:sameAs dpv:Aggregate ;
+    rdfs:label "Aggregate And Compute Mean Pollutant Levels"@en ;
+    rdfs:comment "Aggregates pollutant measurements per monitoring station and computes mean values. Aligned to dpv:Aggregate."@en .
+
+mdat:CalculateMeanPollutant a rdf:Class, owl:Class ;
+    rdfs:subClassOf mdat:CalculateIndicator ;
+    rdfs:label "Calculate Mean Pollutant"@en ;
+    rdfs:comment "Represents the calculation of average pollutant values per monitoring station."@en .
+
+mdat:StationDistrictMapping a rdf:Class, owl:Class ;
+    rdfs:subClassOf mdat:Processing ;
+    rdfs:label "Station District Mapping"@en ;
+    rdfs:comment "Represents the mapping of monitoring stations to municipal administrative districts."@en .
+
+mdat:ComputePollutantPerCapitaRatios a rdf:Class, owl:Class ;
+    rdfs:subClassOf mdat:CalculateIndicator ;
+    rdfs:label "Compute Pollutant Per Capita Ratios"@en ;
+    rdfs:comment "Operation combining pollutant data with demographic data to compute per-capita exposure ratios."@en .
+
+mdat:PollutantLimitCheck a rdf:Class, owl:Class ;
+    rdfs:subClassOf mdat:Processing ;
+    owl:sameAs dpv:Assess ;
+    rdfs:label "Pollutant Limit Check"@en ;
+    rdfs:comment "Evaluates computed pollutant values against EU regulatory reference limits. Aligned to dpv:Assess."@en .
+
+mdat:AssessComplianceWithEULimits a rdf:Class, owl:Class ;
+    rdfs:subClassOf mdat:PollutantLimitCheck ;
+    rdfs:label "Assess Compliance With EU Limits"@en ;
+    rdfs:comment "Specific compliance assessment step checking whether pollutant per-capita ratios satisfy EU air quality directives."@en .
+
+
+#################################################################
+# SCENARIO 3 – Energy Consumption & CO2 Emissions
+#################################################################
+
+## --- Domain Data ---
+
+mdat:EnergyDataset a rdf:Class, owl:Class ;
+    rdfs:subClassOf mdat:EnvironmentalData ;
+    rdfs:label "Energy Dataset"@en ;
+    rdfs:comment "Represents annual electricity consumption data by usage category (Thessaloniki, 1993–2012)."@en .
+
+## --- Derived Data ---
+
+mdat:CO2EmissionDataset a rdf:Class, owl:Class ;
+    rdfs:subClassOf mdat:DerivedData ;
+    rdfs:label "CO2 Emission Dataset"@en ;
+    rdfs:comment "Represents computed CO2 emission values derived from energy consumption data using the formula CO2(kg) = kWh × 256 ÷ 1000."@en .
+
+mdat:EnergyEmissionVisualisation a rdf:Class, owl:Class ;
+    rdfs:subClassOf mdat:DerivedData ;
+    rdfs:label "Energy Emission Visualisation"@en ;
+    rdfs:comment "Represents PNG charts and visual outputs related to energy consumption and CO2 emissions across Thessaloniki districts."@en .
+
+## --- Processing Operations ---
+
+mdat:ComputeCO2Emissions a rdf:Class, owl:Class ;
+    rdfs:subClassOf mdat:CalculateIndicator ;
+    rdfs:label "Compute CO2 Emissions"@en ;
+    rdfs:comment "Operation calculating CO2 emissions from energy consumption data. Applies the emission factor CO2(kg) = kWh × 256 ÷ 1000."@en .
+
+mdat:GenerateEmissionVisuals a rdf:Class, owl:Class ;
+    rdfs:subClassOf mdat:GenerateGraphsAndVisualSummaries ;
+    rdfs:label "Generate Emission Visuals"@en ;
+    rdfs:comment "Specific operation generating charts and visual outputs for energy and CO2 emissions analysis."@en .
